@@ -16,8 +16,8 @@
   // Update this list each month: swap the itinerary + bracket for the new month.
   var screens = [
     "gym_rules_tv.html",
-    "november_itinerary_tv.html",
-    "thanksgiving_food_bracket_tv.html",
+    "december_itinerary_tv.html",
+    "christmas_movie_bracket_tv.html",
     "leaderboard_attendance_tv.html",
     "leaderboard_testing_male_tv.html",
     "leaderboard_testing_female_tv.html"
@@ -26,7 +26,7 @@
   var i = 0;
 
   // THEME: Thanksgiving harvest look on every screen until Mon 11/30/2026 (turns itself off after).
-  var THEME_UNTIL = new Date("2026-11-30T00:00:00-08:00");
+  var THEME_UNTIL = new Date("2026-11-28T00:00:00-08:00");
   if (new Date() < THEME_UNTIL) document.body.style.background = "#2a0f08";
   var THEME_VERSION = Date.now() - Date.now() % 3600000; // re-fetch the theme at most hourly
   var LEAF_COLORS = ["#d9541e", "#f0a020", "#a3243b", "#c97a1a", "#e2b33c", "#b8441a", "#8f2a1c", "#e07b28"];
@@ -55,7 +55,7 @@
   // CHRISTMAS: cabin scene (christmas_scene.jpg) + twinkle lights + fire glow + window snow +
   // string lights + countdown, Mon 11/30/2026 through 12/31 (turns itself off after).
   // Preview any time with ?xmas in the URL (add &screen=N to start on screen N).
-  var XMAS_FROM = new Date("2026-11-30T00:00:00-08:00");
+  var XMAS_FROM = new Date("2026-11-28T00:00:00-08:00");
   var XMAS_UNTIL = new Date("2027-01-01T00:00:00-08:00");
   var XMAS_PREVIEW = /[?&]xmas/.test(location.search);
   function xmasOn() { var n = new Date(); return XMAS_PREVIEW || (n >= XMAS_FROM && n < XMAS_UNTIL); }
