@@ -219,6 +219,17 @@
     color: var(--ink-muted);
   }
 
+  .quarters .slot.winner, .semis .slot.winner, .final .slot.winner {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .slot.loser {
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
   .champion-col {
     flex: 0 0 11vw;
     display: flex;
@@ -295,23 +306,23 @@
     <div class="round round-seed">
       <div class="round-label">Round of 16</div>
       <div class="round-body">
-        <div class="match"><div class="slot">Home Alone</div><div class="slot">Terrifier 3</div></div>
-        <div class="match"><div class="slot">Home Alone 2</div><div class="slot">Jingle All the Way</div></div>
-        <div class="match"><div class="slot">Christmas Vacation</div><div class="slot">It&#x27;s a Wonderful Life</div></div>
-        <div class="match"><div class="slot">The Nightmare Before Christmas</div><div class="slot">Die Hard</div></div>
-        <div class="match"><div class="slot">A Christmas Story</div><div class="slot">The Muppet Christmas Carol</div></div>
-        <div class="match"><div class="slot">The Grinch (2000)</div><div class="slot">The Grinch (2018)</div></div>
-        <div class="match"><div class="slot">The Polar Express</div><div class="slot">A Charlie Brown Christmas</div></div>
-        <div class="match"><div class="slot">Elf</div><div class="slot">The Santa Clause</div></div>
+        <div class="match"><div class="slot winner">Home Alone</div><div class="slot loser">Terrifier 3</div></div>
+        <div class="match"><div class="slot winner">Home Alone 2</div><div class="slot loser">Jingle All the Way</div></div>
+        <div class="match"><div class="slot winner">Christmas Vacation</div><div class="slot loser">It&#x27;s a Wonderful Life</div></div>
+        <div class="match"><div class="slot winner">The Nightmare Before Christmas</div><div class="slot loser">Die Hard</div></div>
+        <div class="match"><div class="slot winner">A Christmas Story</div><div class="slot loser">The Muppet Christmas Carol</div></div>
+        <div class="match"><div class="slot winner">The Grinch (2000)</div><div class="slot loser">The Grinch (2018)</div></div>
+        <div class="match"><div class="slot winner">The Polar Express</div><div class="slot loser">A Charlie Brown Christmas</div></div>
+        <div class="match"><div class="slot winner">Elf</div><div class="slot loser">The Santa Clause</div></div>
       </div>
     </div>
     <div class="round quarters">
       <div class="round-label">Quarterfinals</div>
       <div class="round-body">
-        <div class="match"><div class="slot">&nbsp;</div><div class="slot">&nbsp;</div></div>
-        <div class="match"><div class="slot">&nbsp;</div><div class="slot">&nbsp;</div></div>
-        <div class="match"><div class="slot">&nbsp;</div><div class="slot">&nbsp;</div></div>
-        <div class="match"><div class="slot">&nbsp;</div><div class="slot">&nbsp;</div></div>
+        <div class="match"><div class="slot">Home Alone</div><div class="slot">Home Alone 2</div></div>
+        <div class="match"><div class="slot">Christmas Vacation</div><div class="slot">The Nightmare Before Christmas</div></div>
+        <div class="match"><div class="slot">A Christmas Story</div><div class="slot">The Grinch (2000)</div></div>
+        <div class="match"><div class="slot">The Polar Express</div><div class="slot">Elf</div></div>
       </div>
     </div>
     <div class="round semis">
