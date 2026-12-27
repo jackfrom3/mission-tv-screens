@@ -13,7 +13,24 @@
 <iframe id="a"></iframe>
 <iframe id="b"></iframe>
 <script>
-  // Update this list each month: swap the itinerary + bracket for the new month.
+  // Each month's itinerary + bracket goes up by itself on its start date (Pacific).
+  // To add a month, add a line. The last line stays up until a newer one starts.
+  var MONTHS = [
+    ["2026-11-28T00:00:00-08:00", "december_itinerary_tv.html", "christmas_movie_bracket_tv.html"],
+    ["2027-01-04T00:00:00-08:00", "january_itinerary_tv.html", "sports_movie_bracket_tv.html"],
+    ["2027-02-01T00:00:00-08:00", "february_itinerary_tv.html", "greatest_athlete_bracket_tv.html"],
+    ["2027-03-01T00:00:00-08:00", "march_itinerary_tv.html", "cereal_bracket_tv.html"],
+    ["2027-04-01T00:00:00-07:00", "april_itinerary_tv.html", "fast_food_bracket_tv.html"]
+  ];
+  // Preview another date with ?on=2027-02-03 in the URL.
+  var ON = (location.search.match(/[?&]on=(\d{4}-\d\d-\d\d)/) || [])[1];
+  function setMonth() {
+    var now = ON ? new Date(ON + "T12:00:00-08:00") : new Date(), m = MONTHS[0];
+    if (/[?&]xmas/.test(location.search)) now = new Date(MONTHS[0][0]);
+    MONTHS.forEach(function (x) { if (now >= new Date(x[0])) m = x; });
+    screens[1] = m[1];
+    screens[2] = m[2];
+  }
   var screens = [
     "gym_rules_tv.html",
     "december_itinerary_tv.html",
@@ -22,6 +39,7 @@
     "leaderboard_testing_male_tv.html",
     "leaderboard_testing_female_tv.html"
   ];
+  setMonth();
   var SECONDS_PER_SCREEN = 18;
   var i = 0;
 
@@ -58,7 +76,7 @@
   var XMAS_FROM = new Date("2026-11-28T00:00:00-08:00");
   var XMAS_UNTIL = new Date("2027-01-04T00:00:00-08:00");
   var XMAS_PREVIEW = /[?&]xmas/.test(location.search);
-  function xmasOn() { var n = new Date(); return XMAS_PREVIEW || (n >= XMAS_FROM && n < XMAS_UNTIL); }
+  function xmasOn() { var n = new Date(); return XMAS_PREVIEW || (!ON && n >= XMAS_FROM && n < XMAS_UNTIL); }
   if (xmasOn()) document.body.style.background = "#0a1424";
   var startAt = (location.search.match(/[?&]screen=(\d+)/) || [])[1];
   // Light positions, in % of the screen, traced off the scene: big wreath, fireplace wreath, mantel garland
@@ -158,6 +176,7 @@
   var frames = [document.getElementById("a"), document.getElementById("b")];
   var cur = 0;
   function show(index) {
+    setMonth();
     var next = frames[1 - cur];
     next.onload = function () {
       var shown = false;
@@ -179,9 +198,6 @@
     next.src = screens[index] + "?_r=" + Date.now();
   }
 
-  if (XMAS_PREVIEW) screens = screens.map(function (s) {   // preview shows the December screens
-    return s.replace("november_itinerary", "december_itinerary").replace("thanksgiving_food_bracket", "christmas_movie_bracket");
-  });
   if (startAt) i = +startAt % screens.length;
   show(i);
   setInterval(function () {
